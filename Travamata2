@@ -1,0 +1,36 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+int main(){
+    int N; //qtd amigos
+    if(!(cin>>N)) return 0;
+    
+    vector<string> nomes_lidos(N);
+    vector<int> pesos_lidos(N);
+    
+    for(int i = 0; i < N; i++){
+        cin >> nomes_lidos[i] >> pesos_lidos[i];
+    }
+    
+    int capacidade;
+    cin >> capacidade;
+    
+    vector<string> causa_falha;
+    
+    for(int i = 0; i < N; i++){
+        if(pesos_lidos[i] > capacidade)
+            causa_falha.push_back(nomes_lidos[i]);
+    }
+    
+    if(causa_falha.empty()){
+        cout << "Vamos todos encontrar a montanha!" << endl;
+    } else{
+        cout << "Vamos virar almoço de aranhas gigantes!" << endl;
+        for(const string& nome : causa_falha){
+            cout << nome << endl;
+        }
+    }
+}
